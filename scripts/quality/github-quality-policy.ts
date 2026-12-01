@@ -101,7 +101,10 @@ export const validateCiWorkflow = (workflow: string): readonly string[] => {
   if (!containsSequence(["- name: Upload coverage", "if: github.event_name == 'push'"])) {
     errors.push("Codecov credentials must be restricted to main-push evidence");
   }
-  if (!containsSequence(["sonarqube:", "name: SonarQube", "if: github.event_name == 'push'"])) {
+  if (
+    workflow.includes("SONAR_TOKEN") &&
+    !containsSequence(["sonarqube:", "name: SonarQube", "if: github.event_name == 'push'"])
+  ) {
     errors.push("SonarQube credentials must be restricted to main-push evidence");
   }
   return errors;

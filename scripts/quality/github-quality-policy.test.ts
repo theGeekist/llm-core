@@ -52,11 +52,11 @@ steps:
       QUALITY_BASE_SHA: \${{ github.event.pull_request.base.sha || github.event.before }}
   - name: Upload coverage
     if: github.event_name == 'push'
-sonarqube:
-  name: SonarQube
-  if: github.event_name == 'push'
 `;
     expect(validateCiWorkflow(workflow)).toEqual([]);
+    expect(validateCiWorkflow(`${workflow}\n  SONAR_TOKEN: secret`)).toContain(
+      "SonarQube credentials must be restricted to main-push evidence",
+    );
     expect(validateCiWorkflow(workflow.replace("fetch-depth: 0", "fetch-depth: 1"))).toContain(
       "CI must fetch Git history for trusted-base debt comparison",
     );

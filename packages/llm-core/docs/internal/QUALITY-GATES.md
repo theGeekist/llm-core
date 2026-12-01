@@ -124,8 +124,8 @@ CI does not parse approval bodies, manufacture approval, project an
 `.github/quality-gates.json` is the testable desired ruleset. `Quality` is the
 ordinary pull-request gate. `PydanticAI conformance` and `CodeQL` remain
 specialised compatibility and analysis checks, not additional release
-admission ceremony. SonarQube and Codecov uploads run only on main pushes
-because their service tokens must not be exposed to candidate-controlled
+admission ceremony. Codecov uploads run only on main pushes
+because its service token must not be exposed to candidate-controlled
 pull-request workflow YAML. Pull requests, conversation resolution, linear
 history and blocked force-push/deletion remain the declared repository policy.
 Approval-count and last-push-approval requirements are not part of this
